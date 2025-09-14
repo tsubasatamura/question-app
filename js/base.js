@@ -1,25 +1,32 @@
+// 問題数
+const quesCount = 10;
+
 window.addEventListener("load" , (event) => {
 	const quesArray = getQustion();
 
-	for (let i = 0; i < 10; i++) {
+	for (let i = 0; i < quesCount; i++) {
 		document.getElementById(`ques-${i + 1}`).innerText = quesArray[i];
 	}
 });
 
 // No.001-294を取得する
 function getQustion() {
-	let quesArray = [];
+	let quesSet = new Set();
 
-	for (let i = 0; i < 10; i++) {
+	// 重複がないように問題数分のSetを作成する
+	while (quesSet.size < quesCount) {
 		const randomInt = getRandomInt();
-		quesArray.push(`No.${String(randomInt).padStart(3, '0')}`);
+		quesSet.add(`No.${String(randomInt).padStart(3, '0')}`);
 	}
-	// 昇順にソートする
-	return quesArray.sort();
+
+	// Setを配列にして昇順にソート
+	return Array.from(quesSet).sort();
 }
 // 1-294の数値を生成
 function getRandomInt() {
+	// 問題の最小値
 	const min = 1;
+	// 問題の最大値
   	const max = 294;
 	return Math.floor(Math.random() * (max - min + 1)) + min;
 }
